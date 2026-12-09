@@ -191,9 +191,29 @@ function mountScrollWorld(container, config) {
     read();
   }
 
+  // Tab / dot jumps glide at a calm, steady pace so the visitor sees the camera fly between stops
+  // (the browser's native smooth scroll crosses several screens in ~0.5 s, which reads as a jump cut).
+  // About 0.9 s per screen of travel, 1.2–6 s overall, ease in-out. Any wheel / touch / key input stops it.
+  let glide = null;
+  function stopGlide() { if (glide) { cancelAnimationFrame(glide.raf); glide = null; } }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev =>
+    window.addEventListener(ev, e => { if (glide && !(ev === 'mousedown' && e.target.closest && e.target.closest('button, a'))) stopGlide(); }, { passive: true }));
   function jumpTo(i) {
     const seg = SECTIONS[i]._seg;
-    window.scrollTo({ top: seg.start + (seg.end - seg.start) * 0.5, behavior: reduce ? 'auto' : 'smooth' });
+    const to = seg.start + (seg.end - seg.start) * 0.5;
+    stopGlide();
+    if (reduce) { window.scrollTo(0, to); return; }
+    const from = window.scrollY, dist = to - from;
+    if (Math.abs(dist) < 2) return;
+    const dur = Math.min(6000, Math.max(1200, Math.abs(dist) / vh * 900));
+    const t0 = performance.now();
+    const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const step = now => {
+      const x = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + dist * ease(x));
+      if (x < 1 && glide) glide.raf = requestAnimationFrame(step); else glide = null;
+    };
+    glide = { raf: requestAnimationFrame(step) };
   }
 
   function loadClip(s) {
