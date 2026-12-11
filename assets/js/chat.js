@@ -1,7 +1,8 @@
 /* "Ask Snacky Isle" floating chat (launcher + dialog, like the resume site's AskResume.vue). Only loaded when the
    site is built with a chat URL (tools/build_site.py). Sends the question (and this chat's last 3 question/answer
    pairs) to the chat Worker; keeps the chat in page memory only: no cookies, no storage. Answers are shown as
-   plain text, never as HTML. */
+   plain text, never as HTML. The dialog can be expanded, and on desktop drag-resized from its top-left grip; the
+   size is kept in a variable for this tab only. */
 (function () {
   var root = document.getElementById('ask');
   if (!root || !root.getAttribute('data-endpoint') || !window.fetch) return;
@@ -15,6 +16,8 @@
   var launch = root.querySelector('.ask-launch');
   var panel = root.querySelector('.ask-panel');
   var closeBtn = root.querySelector('.ask-close');
+  var sizeBtn = root.querySelector('.ask-size');
+  var grip = root.querySelector('.ask-grip');
   var logEl = root.querySelector('.ask-log');
   var errEl = root.querySelector('.ask-error');
   var suggest = root.querySelector('.ask-suggest');
@@ -24,6 +27,56 @@
   var chips = root.querySelectorAll('.ask-chip');
   var log = []; // { role: 'user' | 'assistant', content }
   var busy = false;
+
+  // size: expanded (big card / full screen on phones) or a drag-resized size, for this tab only (no storage)
+  var MIN_W = 320, MIN_H = 360, GAP = 40, PHONE = 480;
+  var expanded = false;
+  var custom = null; // { w, h } in px, set by dragging the grip
+
+  function clampSize(w, h) {
+    return {
+      w: Math.round(Math.min(Math.max(w, MIN_W), window.innerWidth - GAP)),
+      h: Math.round(Math.min(Math.max(h, MIN_H), window.innerHeight - GAP)),
+    };
+  }
+  function applySize() {
+    panel.classList.toggle('is-expanded', expanded);
+    sizeBtn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+    sizeBtn.setAttribute('aria-label', sizeBtn.getAttribute(expanded ? 'data-shrink' : 'data-expand'));
+    sizeBtn.firstChild.textContent = expanded ? '\u2921' : '\u2922'; // ⤡ shrink, ⤢ expand
+    if (custom && !expanded && window.innerWidth > PHONE) {
+      var c = clampSize(custom.w, custom.h);
+      panel.style.width = c.w + 'px';
+      panel.style.height = c.h + 'px';
+      panel.style.maxHeight = 'none';
+    } else {
+      panel.style.width = panel.style.height = panel.style.maxHeight = '';
+    }
+  }
+
+  // drag-resize from the top-left corner (the card is pinned bottom-right, so CSS resize cannot do it)
+  var drag = null;
+  grip.addEventListener('pointerdown', function (e) {
+    if (expanded || window.innerWidth <= PHONE || e.button !== 0) return;
+    var r = panel.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, w: r.width, h: r.height, id: e.pointerId };
+    grip.setPointerCapture(e.pointerId);
+    panel.classList.add('is-resizing');
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    custom = clampSize(drag.w + (drag.x - e.clientX), drag.h + (drag.y - e.clientY));
+    applySize();
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    panel.classList.remove('is-resizing');
+  }
+  grip.addEventListener('pointerup', endDrag);
+  grip.addEventListener('pointercancel', endDrag);
+  window.addEventListener('resize', function () { if (!panel.hidden) applySize(); });
 
   function show() {
     panel.hidden = false;
@@ -105,6 +158,7 @@
   }
 
   launch.addEventListener('click', show);
+  sizeBtn.addEventListener('click', function () { expanded = !expanded; applySize(); });
   closeBtn.addEventListener('click', close);
   // Esc closes the dialog wherever focus is on the page
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });

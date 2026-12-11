@@ -17,11 +17,25 @@
   border-radius: 22px; background: #fff; color: var(--paper-ink); font-family: var(--sw-font-body);
   box-shadow: 0 6px 18px rgba(60, 40, 20, .08), 0 24px 60px rgba(8, 10, 40, .35);
 }
-.ask-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ask-head { display: flex; align-items: center; gap: 4px; }
+.ask-title { flex: 1 1 auto; }
 .ask-title { margin: 0; font: 400 1.3rem/1.2 var(--sw-font-display); color: #2a1d4a; }
 .ask-close { width: 34px; height: 34px; flex: none; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
   font-size: 24px; line-height: 1; color: #7a6a60; }
-.ask-close:hover { color: #2a1d4a; background: #fff7ea; }
+.ask-close:hover, .ask-size:hover { color: #2a1d4a; background: #fff7ea; }
+.ask-size { width: 34px; height: 34px; flex: none; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font-size: 22px; line-height: 1; color: #7a6a60; }
+.ask-size[aria-pressed="true"] { color: #2a1d4a; background: #fff7ea; }
+
+/* expanded: a big card, still pinned bottom-right */
+.ask-panel.is-expanded { width: min(760px, calc(100vw - 40px)); height: min(80vh, calc(100svh - 40px)); max-height: none; }
+/* top-left resize grip (desktop only); the card is pinned bottom-right, so it grows up and to the left */
+.ask-grip { position: absolute; top: 5px; left: 5px; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; border-radius: 16px 4px 4px 4px;
+  background: linear-gradient(135deg, transparent 7px, #b39a7a 7px, #b39a7a 9px, transparent 9px, transparent 12px,
+    #b39a7a 12px, #b39a7a 14px, transparent 14px); }
+.ask-panel.is-expanded .ask-grip { display: none; }
+@media (min-width: 481px) { .ask-head { padding-left: 14px; } } /* keeps the title clear of the grip */
+.ask-panel.is-resizing { user-select: none; }
 .ask-note { margin: -4px 0 0; font-size: .8rem; line-height: 1.5; color: #7a6a60; }
 .ask-note a { color: #2a2160; font-weight: 700; }
 .ask-suggest-label { margin: 0 0 6px; font-size: .82rem; color: #7a6a60; }
@@ -49,12 +63,17 @@
 .ask-send { flex: none; font: 700 .95rem/1 var(--sw-font-body); padding: 10px 18px; border-radius: 999px; border: 0;
   background: #2a2160; color: #fff3df; cursor: pointer; }
 .ask-send:disabled { opacity: .45; cursor: default; }
-.ask-launch:focus-visible, .ask-close:focus-visible, .ask-chip:focus-visible, .ask-send:focus-visible { outline: 3px solid #f2a516; outline-offset: 2px; }
+.ask-launch:focus-visible, .ask-close:focus-visible, .ask-size:focus-visible, .ask-chip:focus-visible, .ask-send:focus-visible { outline: 3px solid #f2a516; outline-offset: 2px; }
 
 /* phones: a near-full-width sheet at the bottom; the message list scrolls inside it */
 @media (max-width: 480px) {
   .ask-launch { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 10px 15px; font-size: .95rem; }
   .ask-panel { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto;
     max-height: min(560px, calc(100svh - 72px)); padding: 14px; border-radius: 20px; }
+  .ask-grip { display: none; }
+  /* expanded on phones: full screen, clear of the notch and home indicator */
+  .ask-panel.is-expanded { inset: 0; width: auto; height: 100svh; max-height: none; border-radius: 0;
+    padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+             calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); }
 }
 @media print { .ask { display: none !important; } }
