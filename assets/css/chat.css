@@ -1,0 +1,35 @@
+/* "Ask Snacky Isle" chat panel: a white card in the paper details, after the FAQ. Only loaded when the site
+   is built with a chat URL (tools/build_site.py). It sits in the page flow, so it never covers the flight. */
+.ask-card { max-width: 760px; background: #fff; border-radius: 22px; padding: 18px 22px 16px; box-shadow: 0 6px 18px rgba(60, 40, 20, .08); }
+.ask-lead { margin: 0 0 12px; line-height: 1.6; }
+.ask-log { list-style: none; padding: 0; display: grid; gap: 10px; max-height: 360px; overflow-y: auto; margin: 0 0 12px !important; overscroll-behavior: contain; }
+.ask-log:empty { display: none; }
+.ask-msg { max-width: 88%; padding: 10px 14px; border-radius: 18px; line-height: 1.6; }
+.ask-msg p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ask-who { font-size: .75rem; font-weight: 700; color: #7a6a60; }
+.ask-user { justify-self: end; background: #2a2160; color: #fff3df; border-bottom-right-radius: 6px; }
+.ask-user .ask-who { color: #c9bfe6; }
+.ask-assistant { justify-self: start; background: var(--paper); border-bottom-left-radius: 6px; }
+.ask-busy p { color: #7a6a60; }
+.ask-error { margin: 0 0 10px; color: #a3381a; font-weight: 700; }
+.ask-suggest-label { margin: 0 0 8px; font-size: .85rem; color: #7a6a60; }
+.ask-suggest ul { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px !important; }
+.ask-chip { font: inherit; font-size: .92rem; text-align: left; padding: 8px 14px; border-radius: 999px; border: 0;
+  background: #ffe7b8; color: #6a3a10; cursor: pointer; }
+.ask-chip:hover { background: #ffd98a; }
+.ask-chip:disabled { opacity: .55; cursor: default; }
+.ask-form { display: flex; gap: 8px; }
+.ask-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ask-form input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 11px 16px; border-radius: 999px;
+  border: 2px solid #eadcc6; background: var(--paper); color: var(--paper-ink); }
+.ask-form input:focus { outline: none; border-color: #f2a516; }
+.ask-send { font: inherit; font-weight: 700; padding: 11px 20px; border-radius: 999px; border: 0; background: #2a2160; color: #fff3df; cursor: pointer; }
+.ask-send:disabled { opacity: .45; cursor: default; }
+.ask-chip:focus-visible, .ask-send:focus-visible { outline: 3px solid #f2a516; outline-offset: 2px; }
+.ask-note { margin: 10px 0 0; font-size: .8rem; line-height: 1.5; color: #7a6a60; }
+.ask-note a { color: #2a2160; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .ask-card { padding: 14px 14px 12px; }
+  .ask-msg { max-width: 94%; }
+}
