@@ -1,0 +1,20 @@
+# Snacky Isle (點心島)
+
+> Snacky Isle is a small island of Taiwanese animal friends: an iPad game app, a YouTube story channel and a coloring book. For ages 3–6. The site is in Traditional Chinese (Taiwan) and English.
+
+- Ages: 3–6.
+- App: an iPad app, coming soon to the App Store. 13 little games, each hosted by one of the friends. 5 games are free, more with a subscription (prices not announced yet).
+- Privacy: no ads, no tracking, no analytics, no third-party SDKs, no accounts. A child's nickname, age band and game progress stay on the device. Subscriptions go through Apple and sit behind a parent gate.
+- YouTube: channel @snackyisle opens on December 19, 2026. Three series (Bedtime Stories, Safety with Mochi, Snacky Isle Stories), in Mandarin with English subtitles, new videos at 18:00 Taiwan time.
+- Books: the Snacky Isle Coloring Book (40 pictures) is coming soon; a story collection is being planned.
+- Friends: Mochi the sugar glider, Boba the pangolin, Mango the leopard cat, Guava the Formosan macaque and Grandma Oolong the green sea turtle.
+
+## Pages
+
+- [Snacky Isle (English)](https://ggwhite.github.io/snacky-isle/en/): the app, the YouTube series, the books, safety values and a parents' FAQ
+- [點心島（繁體中文）](https://ggwhite.github.io/snacky-isle/): the same page in Traditional Chinese (Taiwan)
+- [Privacy policy](https://ggwhite.github.io/snacky-isle/en/privacy.html): what the app stores and what it never collects ([中文](https://ggwhite.github.io/snacky-isle/privacy.html))
+
+## Elsewhere
+
+- [YouTube: @snackyisle](https://www.youtube.com/@snackyisle): the story channel

@@ -153,7 +153,7 @@ function mountScrollWorld(container, config) {
     c.innerHTML =
       `<span class="sw-copy__num">${pad(i + 1)} / ${pad(N)}</span>` +
       (s.eyebrow ? `<span class="sw-copy__eyebrow">${esc(s.eyebrow)}</span>` : '') +
-      (s.title ? `<h2 class="sw-copy__title">${esc(s.title)}</h2>` : '') +
+      (s.title ? `<${s.titleTag === 'h1' ? 'h1' : 'h2'} class="sw-copy__title">${esc(s.title)}</${s.titleTag === 'h1' ? 'h1' : 'h2'}>` : '') +   // snacky-isle-site: hero title is the page h1
       (s.body ? `<p class="sw-copy__body">${esc(s.body)}</p>` : '') +
       (s.tags && s.tags.length ? `<ul class="sw-copy__tags">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
       (s.html ? `<div class="sw-copy__extra">${s.html}</div>` : '') +   // snacky-isle-site: trusted page markup (friends row)

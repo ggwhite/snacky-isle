@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ggwhite.github.io/snacky-isle/sitemap.xml

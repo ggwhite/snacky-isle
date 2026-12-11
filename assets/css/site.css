@@ -87,6 +87,10 @@ body { font-family: var(--sw-font-body); color: var(--sw-ink); background: var(-
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 40px; }
 .checks li { position: relative; padding-left: 28px; margin: 10px 0; line-height: 1.6; }
 .checks li::before { content: "★"; position: absolute; left: 0; color: #f2a516; }
+.faq { display: grid; gap: 12px; }
+.faq-item { background: #fff; border-radius: 22px; padding: 16px 22px; box-shadow: 0 6px 18px rgba(60, 40, 20, .08); }
+.details .faq-item h3 { font-size: 1.2rem; margin: 0 0 6px; }
+.faq-item p { margin: 0; line-height: 1.7; }
 .contact { font-size: 1.15rem; } .contact a { color: #2a2160; font-weight: 700; }
 footer { max-width: 1080px; margin: 0 auto; border-top: 1px solid #eadcc6; padding-top: 18px; font-size: .85rem; color: #7a6a60; }
 footer a { color: inherit; }
