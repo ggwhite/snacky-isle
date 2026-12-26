@@ -12,9 +12,9 @@
 
 ## Pages
 
-- [Snacky Isle (English)](https://ggwhite.github.io/snacky-isle/en/): the app, the YouTube series, the books, safety values and a parents' FAQ
-- [點心島（繁體中文）](https://ggwhite.github.io/snacky-isle/): the same page in Traditional Chinese (Taiwan)
-- [Privacy policy](https://ggwhite.github.io/snacky-isle/en/privacy.html): what the app stores and what it never collects ([中文](https://ggwhite.github.io/snacky-isle/privacy.html))
+- [Snacky Isle (English)](https://snackyisle.com/en/): the app, the YouTube series, the books, safety values and a parents' FAQ
+- [點心島（繁體中文）](https://snackyisle.com/): the same page in Traditional Chinese (Taiwan)
+- [Privacy policy](https://snackyisle.com/en/privacy.html): what the app stores and what it never collects ([中文](https://snackyisle.com/privacy.html))
 
 ## Elsewhere
 
