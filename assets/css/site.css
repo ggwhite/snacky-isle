@@ -78,7 +78,10 @@ body { font-family: var(--sw-font-body); color: var(--sw-ink); background: var(-
 .ph { border: 2px dashed #ff8a3a; color: #ff8a3a; background: rgba(255, 138, 58, .08); border-radius: 14px;
   display: grid; place-items: center; text-align: center; font-size: .82rem; font-weight: 700; padding: 8px; }
 .ph-inline { display: inline-grid; padding: 8px 14px; }
-.details .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.details .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+@media (max-width: 700px) { .details .shots { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 28px; align-items: center; margin-top: 22px; }
+.week img { width: 100%; max-width: 460px; height: auto; justify-self: center; }
 .shots img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 16px; object-fit: cover; }
 .series { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .series li { background: #fff; border-radius: 20px; padding: 16px 18px; display: grid; gap: 4px; box-shadow: 0 6px 18px rgba(60, 40, 20, .08); }
